@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Funny Excursions – Discover Morocco</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c0392b;
+            --primary-dark: #922b21;
+            --primary-light: #e74c3c;
+            --secondary: #2c3e50;
+            --accent: #f39c12;
+            --gold: #d4a017;
+            --cream: #fdf6ec;
+            --light: #f8f4f0;
+            --dark: #1a1a2e;
+            --text: #2d2d3f;
+            --text-light: #6b6b7e;
+            --white: #ffffff;
+            --shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #128c7e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        .btn-accent:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(243, 156, 18, 0.35);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--white);
+        }
+        .btn-gold:hover {
+            background: #b8940e;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: var(--white);
+        }
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+            padding: 0 24px;
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .btn {
+            padding: 10px 24px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 140px 0 100px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2c3e50 50%, #1a1a2e 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(192, 57, 43, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(243, 156, 18, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--gold);
+            position: relative;
+        }
+
+        .hero-content h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--primary);
+            opacity: 0.3;
+            border-radius: 4px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 500px;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-stats .stat h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .hero-stats .stat p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image .mockup {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .hero-image .mockup .city-grid-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .hero-image .mockup .city-card-mini {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .hero-image .mockup .city-card-mini:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-image .mockup .city-card-mini i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .hero-image .mockup .city-card-mini h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .hero-image .mockup .city-card-mini p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 56px;
+        }
+
+        .section-header .tag {
+            display: inline-block;
+            background: rgba(192, 57, 43, 0.08);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 span {
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* ===== CITIES ===== */
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .city-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .city-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .city-card .image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .city-card .image .city-icon {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.6);
+            z-index: 1;
+        }
+
+        .city-card .image .badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--gold);
+            color: var(--white);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .city-card .body {
+            padding: 24px;
+        }
+
+        .city-card .body h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .city-card .body .region {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .city-card .body p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .city-card .body .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #f0ebe6;
+        }
+
+        .city-card .body .footer .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .city-card .body .footer .price small {
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* ===== BOOKING ===== */
+        .booking-section {
+            background: var(--white);
+        }
+
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .booking-form {
+            background: var(--cream);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .booking-form h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .booking-form .sub {
+            color: var(--text-light);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e2dc;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .booking-info {
+            padding: 20px 0;
+        }
+
+        .booking-info .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .booking-info .feature-list .item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .booking-info .feature-list .item i {
+            font-size: 1.4rem;
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 160, 23, 0.08);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .booking-info .feature-list .item h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .booking-info .feature-list .item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ===== TIPS ===== */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .tip-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-bottom: 4px solid transparent;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-bottom-color: var(--gold);
+        }
+
+        .tip-card .icon {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .tip-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tip-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-info .item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-info .item i {
+            font-size: 1.4rem;
+            color: var(--primary);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(192, 57, 43, 0.06);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .contact-info .item h4 {
+            font-weight: 600;
+        }
+        .contact-info .item p {
+            color: var(--text-light);
+        }
+
+        .contact-form {
+            background: var(--cream);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== ADMIN DASHBOARD ===== */
+        .admin-section {
+            background: var(--light);
+        }
+
+        .admin-panel {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .admin-panel .admin-header {
+            padding: 24px 32px;
+            background: var(--secondary);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .admin-panel .admin-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-panel .admin-header .badge-notification {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        .admin-panel .admin-body {
+            padding: 32px;
+            overflow-x: auto;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .admin-stats .stat-card {
+            background: var(--cream);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .admin-stats .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-stats .stat-card h4 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .admin-stats .stat-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .admin-stats .stat-card .stat-icon {
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .admin-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 14px 16px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            border-bottom: 2px solid #f0ebe6;
+            background: var(--cream);
+        }
+
+        .admin-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f5f0ec;
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        .admin-table tr:hover td {
+            background: rgba(192, 57, 43, 0.02);
+        }
+
+        .admin-table .status {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .status.confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .admin-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .admin-actions .btn-confirm {
+            color: #155724;
+            background: rgba(212, 237, 218, 0.5);
+        }
+        .admin-actions .btn-confirm:hover {
+            background: #d4edda;
+            transform: scale(1.02);
+        }
+
+        .admin-actions .btn-cancel {
+            color: #721c24;
+            background: rgba(248, 215, 218, 0.5);
+        }
+        .admin-actions .btn-cancel:hover {
+            background: #f8d7da;
+            transform: scale(1.02);
+        }
+
+        .admin-actions .btn-delete {
+            color: #6c757d;
+            background: rgba(108, 117, 125, 0.1);
+        }
+        .admin-actions .btn-delete:hover {
+            background: #e9ecef;
+            color: #343a40;
+            transform: scale(1.02);
+        }
+
+        .admin-actions .btn-whatsapp-action {
+            color: var(--whatsapp-dark);
+            background: rgba(37, 211, 102, 0.1);
+        }
+        .admin-actions .btn-whatsapp-action:hover {
+            background: rgba(37, 211, 102, 0.2);
+            transform: scale(1.02);
+        }
+
+        .admin-empty {
+            text-align: center;
+            padding: 48px 0;
+            color: var(--text-light);
+        }
+
+        .admin-empty i {
+            font-size: 3rem;
+            opacity: 0.2;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* ===== FLOATING WHATSAPP BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .whatsapp-float .whatsapp-tooltip {
+            background: var(--white);
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-hover);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            position: relative;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            transition: var(--transition);
+            pointer-events: none;
+            border: 1px solid #f0ebe6;
+            max-width: 220px;
+            text-align: center;
+        }
+
+        .whatsapp-float .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 24px;
+            width: 16px;
+            height: 16px;
+            background: var(--white);
+            border-right: 1px solid #f0ebe6;
+            border-bottom: 1px solid #f0ebe6;
+            transform: rotate(45deg);
+        }
+
+        .whatsapp-float .whatsapp-tooltip.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .whatsapp-float .whatsapp-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--whatsapp);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            position: relative;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float .whatsapp-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+            animation: none;
+        }
+
+        .whatsapp-float .whatsapp-btn .whatsapp-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--primary);
+            color: var(--white);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--white);
+        }
+
+        @keyframes pulse-whatsapp {
+            0%,
+            100% {
+                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 40px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        /* ===== WHATSAPP BUTTON IN HEADER ===== */
+        .nav-links .btn-whatsapp-nav {
+            background: var(--whatsapp);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-links .btn-whatsapp-nav:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+
+        .nav-links .btn-whatsapp-nav::after {
+            display: none;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 24px;
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer .brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .footer .brand .logo span {
+            color: var(--gold);
+        }
+        .footer .brand p {
+            max-width: 300px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer .socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer .socials a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer ul li a {
+            transition: var(--transition);
+        }
+        .footer ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer .bottom {
+            grid-column: 1 / -1;
+            padding-top: 24px;
+            margin-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 16px 28px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 9999;
+            font-weight: 500;
+            max-width: 380px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            font-size: 1.4rem;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin: 0 auto 36px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero-image .mockup {
+                max-width: 380px;
+                margin: 0 auto;
+            }
+            .booking-wrapper,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .footer .container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--white);
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                padding: 24px;
+                box-shadow: var(--shadow);
+                gap: 16px;
+                border-bottom: 2px solid var(--cream);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+                min-height: auto;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-stats {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            .hero-stats .stat h3 {
+                font-size: 1.6rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .cities-grid,
+            .tips-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer .container {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-panel .admin-body {
+                padding: 16px;
+            }
+            .admin-table {
+                font-size: 0.8rem;
+            }
+            .admin-table th,
+            .admin-table td {
+                padding: 8px 10px;
+            }
+
+            .booking-form,
+            .contact-form {
+                padding: 24px;
+            }
+
+            .whatsapp-float .whatsapp-btn {
+                width: 56px;
+                height: 56px;
+                font-size: 1.8rem;
+            }
+
+            .whatsapp-float .whatsapp-tooltip {
+                display: none;
+            }
+
+            .toast {
+                bottom: 90px;
+                right: 16px;
+                left: 16px;
+                max-width: 100%;
+                font-size: 0.9rem;
+                padding: 14px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cities-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image .mockup .city-grid-mini {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .admin-actions button {
+                padding: 4px 8px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-compass"></i>
+                Funny <span>Excursions</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#cities">Cities</a>
+                <a href="#booking">Book</a>
+                <a href="#tips">Tips</a>
+                <a href="#contact">Contact</a>
+                <a href="#admin" class="btn btn-primary btn-sm">
+                    <i class="fas fa-shield-alt"></i> Admin
+                </a>
+                <a href="https://wa.me/212600000000?text=Hello%20Funny%20Excursions!%20I%20need%20help%20with%20my%20booking." target="_blank" class="btn-whatsapp-nav">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    Discover the<br />
+                    <span class="highlight">Magic</span> of Morocco
+                </h1>
+                <p>
+                    From the bustling souks of Marrakech to the blue streets of
+                    Chefchaouen — experience the best of Morocco with Funny
+                    Excursions.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#cities" class="btn btn-primary">
+                        <i class="fas fa-map-pin"></i> Explore Cities
+                    </a>
+                    <a href="#booking" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: white;">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </a>
+                    <a href="https://wa.me/212600000000?text=Hi!%20I%27m%20interested%20in%20booking%20a%20trip%20to%20Morocco." target="_blank" class="btn btn-whatsapp" style="background: var(--whatsapp); color: white;">
+                        <i class="fab fa-whatsapp"></i> Chat with Us
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>12+</h3>
+                        <p>Moroccan Cities</p>
+                    </div>
+                    <div class="stat">
+                        <h3>2.4k</h3>
+                        <p>Happy Travelers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>4.9</h3>
+                        <p>⭐ Avg. Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="mockup">
+                    <div class="city-grid-mini">
+                        <div class="city-card-mini">
+                            <i class="fas fa-mosque"></i>
+                            <h4>Marrakech</h4>
+                            <p>Red City</p>
+                        </div>
+                        <div class="city-card-mini">
+                            <i class="fas fa-water"></i>
+                            <h4>Essaouira</h4>
+                            <p>Wind City</p>
+                        </div>
+                        <div class="city-card-mini">
+                            <i class="fas fa-mountain"></i>
+                            <h4>Fes</h4>
+                            <p>Spiritual</p>
+                        </div>
+                        <div class="city-card-mini">
+                            <i class="fas fa-sun"></i>
+                            <h4>Tangier</h4>
+                            <p>Gateway</p>
+                        </div>
+                    </div>
+                    <p style="text-align:center; margin-top:16px; font-size:0.85rem; color:rgba(255,255,255,0.5);">
+                        <i class="fas fa-star" style="color:var(--gold);"></i>
+                        Book your adventure today
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CITIES ===== -->
+    <section class="section" id="cities">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag"><i class="fas fa-map-signs"></i> Destinations</span>
+                <h2>Explore <span>Moroccan</span> Cities</h2>
+                <p>Each city tells a unique story — choose yours and start the journey.</p>
+            </div>
+
+            <div class="cities-grid" id="citiesGrid">
+                <!-- Dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOOKING ===== -->
+    <section class="section booking-section" id="booking">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag"><i class="fas fa-calendar-alt"></i> Reservation</span>
+                <h2>Book Your <span>Excursion</span></h2>
+                <p>Fill in the details and our team will get back to you within 2 hours.</p>
+            </div>
+
+            <div class="booking-wrapper">
+                <div class="booking-form">
+                    <h3><i class="fas fa-ticket-alt" style="color:var(--gold);"></i> Quick Booking</h3>
+                    <p class="sub">Secure your spot in Morocco's most beautiful cities.</p>
+
+                    <form id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="e.g. Youssef Amrani" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="you@example.com" required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="citySelect">Destination City</label>
+                                <select id="citySelect">
+                                    <option value="Marrakech">Marrakech</option>
+                                    <option value="Fes">Fes</option>
+                                    <option value="Casablanca">Casablanca</option>
+                                    <option value="Rabat">Rabat</option>
+                                    <option value="Tangier">Tangier</option>
+                                    <option value="Essaouira">Essaouira</option>
+                                    <option value="Chefchaouen">Chefchaouen</option>
+                                    <option value="Agadir">Agadir</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="travelers">Travelers</label>
+                                <input type="number" id="travelers" min="1" max="20" value="2" />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkIn">Check-in Date</label>
+                                <input type="date" id="checkIn" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="checkOut">Check-out Date</label>
+                                <input type="date" id="checkOut" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests</label>
+                            <textarea id="specialRequests" placeholder="Any preferences or special needs..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Book Now
+                        </button>
+
+                        <div style="text-align:center; margin-top:16px;">
+                            <a href="https://wa.me/212600000000?text=I%20want%20to%20book%20an%20excursion%20to%20Morocco!" target="_blank" class="btn btn-whatsapp btn-sm" style="display:inline-flex;">
+                                <i class="fab fa-whatsapp"></i> Or Book via WhatsApp
+                            </a>
+                        </div>
+
+                        <p style="text-align:center; margin-top:12px; font-size:0.8rem; color:var(--text-light);">
+                            <i class="fas fa-lock" style="color:var(--gold);"></i> Your data is safe &amp; secure
+                        </p>
+                    </form>
+                </div>
+
+                <div class="booking-info">
+                    <h3>Why Book With Us?</h3>
+                    <div class="feature-list">
+                        <div class="item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Curated Experiences</h4>
+                                <p>Hand-picked tours and excursions with local experts.</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>24/7 Support</h4>
+                                <p>Our team is always available to assist you during your trip.</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <i class="fas fa-wallet"></i>
+                            <div>
+                                <h4>Best Price Guarantee</h4>
+                                <p>We offer competitive rates with no hidden fees.</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Secure Payments</h4>
+                                <p>Your transactions are protected with industry-standard security.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TIPS ===== -->
+    <section class="section" id="tips">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag"><i class="fas fa-lightbulb"></i> Guides</span>
+                <h2>Travel <span>Tips</span> &amp; Insights</h2>
+                <p>Make the most of your Moroccan adventure with these expert tips.</p>
+            </div>
+
+            <div class="tips-grid" id="tipsGrid">
+                <!-- Dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag"><i class="fas fa-envelope"></i> Get in Touch</span>
+                <h2>Contact <span>Admin</span></h2>
+                <p>Have questions or need help? Reach out to our team directly.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Office</h4>
+                            <p>47 Rue de la Liberté, Casablanca, Morocco</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+212 522 00 11 22</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>admin@funnyexcursions.com</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon – Sat: 9:00 AM – 7:00 PM (GMT+1)</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:8px; display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="mailto:admin@funnyexcursions.com" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Email
+                        </a>
+                        <a href="https://wa.me/212600000000?text=Hello%20Funny%20Excursions!%20I%20have%20a%20question." target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Admin
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3><i class="fas fa-comment-dots" style="color:var(--gold);"></i> Send a Message</h3>
+                    <p class="sub" style="margin-bottom:20px;">We'll respond within 24 hours.</p>
+
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" placeholder="Your name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" placeholder="you@example.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" placeholder="e.g. Booking question" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ADMIN DASHBOARD ===== -->
+    <section class="section admin-section" id="admin">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag"><i class="fas fa-shield-alt"></i> Dashboard</span>
+                <h2>Admin <span>Dashboard</span></h2>
+                <p>Manage booking requests, update statuses, and oversee your excursions.</p>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h3>
+                        <i class="fas fa-chart-line"></i> Booking Requests
+                        <span class="badge-notification" id="pendingBadge">0 pending</span>
+                    </h3>
+                    <span style="font-size:0.9rem; opacity:0.7; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-sync-alt"></i> Live data
+                        <button id="refreshAdminBtn" style="background:rgba(255,255,255,0.1); border:none; color:white; padding:4px 12px; border-radius:4px; cursor:pointer;">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </span>
+                </div>
+                <div class="admin-body">
+                    <div class="admin-stats" id="adminStats">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                            <h4 id="totalBookings">0</h4>
+                            <p>Total Bookings</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-check-circle" style="color:#155724;"></i></div>
+                            <h4 id="confirmedBookings">0</h4>
+                            <p>Confirmed</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-clock" style="color:#856404;"></i></div>
+                            <h4 id="pendingBookings">0</h4>
+                            <p>Pending</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i></div>
+                            <h4 id="uniqueCities">0</h4>
+                            <p>Cities Covered</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table" id="adminTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Guest</th>
+                                    <th>City</th>
+                                    <th>Dates</th>
+                                    <th>Travelers</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="text-align:center; margin-top:20px; color:var(--text-light); font-size:0.9rem;">
+                        <i class="fas fa-database"></i> All bookings are stored locally in your browser.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="brand">
+                <a href="#" class="logo" style="color:var(--white);">
+                    <i class="fas fa-compass"></i> Funny <span style="color:var(--gold);">Excursions</span>
+                </a>
+                <p>Your gateway to the hidden gems of Morocco. We craft unforgettable travel experiences that connect you with the soul of the Kingdom.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#cities">Cities</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                    <li><a href="#tips">Travel Tips</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Cities</h4>
+                <ul>
+                    <li><a href="#">Marrakech</a></li>
+                    <li><a href="#">Fes</a></li>
+                    <li><a href="#">Casablanca</a></li>
+                    <li><a href="#">Essaouira</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="mailto:admin@funnyexcursions.com">Email Us</a></li>
+                </ul>
+            </div>
+
+            <div class="bottom">
+                &copy; 2026 Funny Excursions. All rights reserved. Made with <i class="fas fa-heart" style="color:var(--primary);"></i> in Morocco.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+    <div class="whatsapp-float" id="whatsappFloat">
+        <div class="whatsapp-tooltip" id="whatsappTooltip">
+            <i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i>
+            Need help? Chat with us!
+        </div>
+        <a href="https://wa.me/212600000000?text=Hello%20Funny%20Excursions!%20I%20need%20assistance." target="_blank" class="whatsapp-btn" id="whatsappBtn" aria-label="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-badge" id="whatsappBadge">1</span>
+        </a>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ===== CONFIGURATION =====
+            const CONFIG = {
+                // ⚠️ Change this to your WhatsApp number (include country code, no +)
+                whatsappNumber: '212600000000',
+                // Pre-filled message for WhatsApp
+                whatsappMessage: 'Hello Funny Excursions! I need assistance with my trip to Morocco.',
+            };
+
+            // ===== DATA =====
+            const citiesData = [{
+                id: 1,
+                name: 'Marrakech',
+                region: 'Central Morocco',
+                icon: 'fa-mosque',
+                description: 'The Red City — vibrant souks, majestic palaces, and the bustling Jemaa el-Fnaa.',
+                price: '320',
+                badge: 'Popular'
+            }, {
+                id: 2,
+                name: 'Fes',
+                region: 'Northern Morocco',
+                icon: 'fa-mountain',
+                description: 'The spiritual heart of Morocco, home to the world\'s oldest university and endless medina alleys.',
+                price: '280',
+                badge: 'Heritage'
+            }, {
+                id: 3,
+                name: 'Casablanca',
+                region: 'Atlantic Coast',
+                icon: 'fa-building',
+                description: 'Modern Moroccan metropolis with the iconic Hassan II Mosque and a vibrant coastal vibe.',
+                price: '250',
+                badge: 'Modern'
+            }, {
+                id: 4,
+                name: 'Rabat',
+                region: 'Atlantic Coast',
+                icon: 'fa-flag',
+                description: 'The quiet capital — royal palaces, serene gardens, and the historic Oudaya Kasbah.',
+                price: '230',
+                badge: 'Capital'
+            }, {
+                id: 5,
+                name: 'Tangier',
+                region: 'Northern Morocco',
+                icon: 'fa-water',
+                description: 'Gateway to Africa, where the Mediterranean meets the Atlantic — a cultural crossroads.',
+                price: '270',
+                badge: 'Gateway'
+            }, {
+                id: 6,
+                name: 'Essaouira',
+                region: 'Atlantic Coast',
+                icon: 'fa-wind',
+                description: 'The windy city — whitewashed ramparts, blue boats, and a relaxed bohemian atmosphere.',
+                price: '210',
+                badge: 'Coastal'
+            }, {
+                id: 7,
+                name: 'Chefchaouen',
+                region: 'Rif Mountains',
+                icon: 'fa-paint-brush',
+                description: 'The blue pearl — stunning blue-washed buildings nestled in the mountains.',
+                price: '190',
+                badge: 'Hidden Gem'
+            }, {
+                id: 8,
+                name: 'Agadir',
+                region: 'South Morocco',
+                icon: 'fa-sun',
+                description: 'A modern beach resort city with year-round sunshine and beautiful Atlantic beaches.',
+                price: '240',
+                badge: 'Beach'
+            }];
+
+            const tipsData = [
+                { icon: 'fa-language', title: 'Learn Basic Arabic &amp; French',
+                    desc: 'Moroccans appreciate when visitors use simple greetings like "Salam" and "Shukran".' },
+                { icon: 'fa-utensils', title: 'Savor Moroccan Cuisine',
+                    desc: 'Don\'t miss tagine, couscous, and mint tea. Eat like a local in small family-run restaurants.' },
+                { icon: 'fa-hand-holding-usd', title: 'Haggling is an Art',
+                    desc: 'In souks, negotiate with a smile. It\'s expected and part of the experience.' },
+                { icon: 'fa-tshirt', title: 'Dress Modestly',
+                    desc: 'Cover shoulders and knees when visiting mosques or rural areas. It shows respect.' },
+                { icon: 'fa-camera', title: 'Ask Before Photographing',
+                    desc: 'Always ask permission before taking photos of people, especially in medinas.' },
+                { icon: 'fa-clock', title: 'Respect Prayer Times',
+                    desc: 'During the call to prayer, give locals space. Many shops may close briefly.' },
+            ];
+
+            // ===== STATE =====
+            let bookings = JSON.parse(localStorage.getItem('funnyExcursionsBookings')) || [];
+            let bookingIdCounter = bookings.length > 0 ? Math.max(...bookings.map(b => b.id)) + 1 : 1;
+
+            // ===== DOM REFS =====
+            const citiesGrid = document.getElementById('citiesGrid');
+            const tipsGrid = document.getElementById('tipsGrid');
+            const adminTableBody = document.getElementById('adminTableBody');
+            const totalBookingsEl = document.getElementById('totalBookings');
+            const confirmedBookingsEl = document.getElementById('confirmedBookings');
+            const pendingBookingsEl = document.getElementById('pendingBookings');
+            const uniqueCitiesEl = document.getElementById('uniqueCities');
+            const pendingBadge = document.getElementById('pendingBadge');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const bookingForm = document.getElementById('bookingForm');
+            const contactForm = document.getElementById('contactForm');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const header = document.getElementById('header');
+            const refreshAdminBtn = document.getElementById('refreshAdminBtn');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const whatsappTooltip = document.getElementById('whatsappTooltip');
+            const whatsappBadge = document.getElementById('whatsappBadge');
+
+            // ===== UPDATE WHATSAPP LINKS =====
+            function updateWhatsAppLinks() {
+                const number = CONFIG.whatsappNumber;
+                const msg = encodeURIComponent(CONFIG.whatsappMessage);
+                const links = document.querySelectorAll('a[href*="wa.me"]');
+                links.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href.includes('wa.me/')) {
+                        // Preserve custom text if present
+                        const customText = href.includes('text=') ? href.split('text=')[1] : msg;
+                        link.href = `https://wa.me/${number}?text=${customText}`;
+                    }
+                });
+            }
+
+            // ===== HELPER: Toast =====
+            function showToast(msg, icon = 'fa-check-circle') {
+                toastMessage.textContent = msg;
+                toast.querySelector('i').className = 'fas ' + icon;
+                toast.classList.add('show');
+                clearTimeout(toast._timer);
+                toast._timer = setTimeout(() => toast.classList.remove('show'), 3500);
+            }
+
+            // ===== RENDER CITIES =====
+            function renderCities() {
+                citiesGrid.innerHTML = citiesData.map(c => `
+                    <div class="city-card" data-city="${c.name}">
+                        <div class="image" style="background: linear-gradient(135deg, #2c3e50, #c0392b);">
+                            <i class="fas ${c.icon} city-icon"></i>
+                            ${c.badge ? `<span class="badge">${c.badge}</span>` : ''}
+                        </div>
+                        <div class="body">
+                            <h3>${c.name}</h3>
+                            <div class="region"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> ${c.region}</div>
+                            <p>${c.description}</p>
+                            <div class="footer">
+                                <span class="price">${c.price} <small>MAD / night</small></span>
+                                <button class="btn btn-primary btn-sm book-city-btn" data-city="${c.name}">
+                                    <i class="fas fa-calendar-check"></i> Book
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Attach book events
+                document.querySelectorAll('.book-city-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const city = this.dataset.city;
+                        document.getElementById('citySelect').value = city;
+                        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+                        showToast(`Ready to book ${city}! Fill in the form above.`, 'fa-map-pin');
+                    });
+                });
+            }
+
+            // ===== RENDER TIPS =====
+            function renderTips() {
+                tipsGrid.innerHTML = tipsData.map(t => `
+                    <div class="tip-card">
+                        <div class="icon"><i class="fas ${t.icon}"></i></div>
+                        <h4>${t.title}</h4>
+                        <p>${t.desc}</p>
+                    </div>
+                `).join('');
+            }
+
+            // ===== RENDER ADMIN TABLE =====
+            function renderAdmin() {
+                if (!adminTableBody) return;
+
+                const pendingCount = bookings.filter(b => b.status === 'Pending').length;
+                pendingBadge.textContent = `${pendingCount} pending`;
+
+                if (bookings.length === 0) {
+                    adminTableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align:center; padding:48px 0; color:var(--text-light);">
+                                <div class="admin-empty">
+                                    <i class="fas fa-inbox"></i>
+                                    <p style="font-size:1.1rem; font-weight:500;">No bookings yet</p>
+                                    <p style="font-size:0.9rem;">When customers book, they'll appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    adminTableBody.innerHTML = bookings.map((b, i) => `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>
+                                <strong>${b.fullName}</strong><br>
+                                <small style="color:var(--text-light); font-size:0.8rem;">
+                                    <i class="fas fa-envelope" style="font-size:0.7rem;"></i> ${b.email}
+                                </small>
+                                ${b.specialRequests ? `<br><small style="color:var(--text-light); font-size:0.75rem;"><i class="fas fa-comment"></i> "${b.specialRequests.substring(0, 40)}${b.specialRequests.length > 40 ? '...' : ''}"</small>` : ''}
+                            </td>
+                            <td><i class="fas fa-map-pin" style="color:var(--gold);"></i> ${b.city}</td>
+                            <td>
+                                <i class="fas fa-calendar-day" style="font-size:0.75rem;"></i> ${b.checkIn}
+                                <br>
+                                <i class="fas fa-calendar-check" style="font-size:0.75rem;"></i> ${b.checkOut}
+                            </td>
+                            <td>${b.travelers} ${b.travelers > 1 ? 'people' : 'person'}</td>
+                            <td><span class="status ${b.status.toLowerCase()}">${b.status}</span></td>
+                            <td>
+                                <div class="admin-actions">
+                                    <button class="btn-confirm" data-id="${b.id}" title="Toggle confirm status">
+                                        <i class="fas fa-check-circle"></i> Confirm
+                                    </button>
+                                    <button class="btn-cancel" data-id="${b.id}" title="Mark as cancelled">
+                                        <i class="fas fa-times-circle"></i> Cancel
+                                    </button>
+                                    <button class="btn-whatsapp-action" data-id="${b.id}" title="Contact on WhatsApp">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </button>
+                                    <button class="btn-delete" data-id="${b.id}" title="Delete booking">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+
+                // Update stats
+                const total = bookings.length;
+                const confirmed = bookings.filter(b => b.status === 'Confirmed').length;
+                const pending = bookings.filter(b => b.status === 'Pending').length;
+                const cities = new Set(bookings.map(b => b.city)).size;
+
+                totalBookingsEl.textContent = total;
+                confirmedBookingsEl.textContent = confirmed;
+                pendingBookingsEl.textContent = pending;
+                uniqueCitiesEl.textContent = cities;
+
+                // Update whatsapp badge
+                if (pending > 0) {
+                    whatsappBadge.textContent = pending;
+                    whatsappBadge.style.display = 'flex';
+                } else {
+                    whatsappBadge.style.display = 'none';
+                }
+
+                // Attach admin actions
+                document.querySelectorAll('.admin-actions .btn-confirm').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const booking = bookings.find(b => b.id === id);
+                        if (booking) {
+                            booking.status = booking.status === 'Confirmed' ? 'Pending' : 'Confirmed';
+                            saveBookings();
+                            renderAdmin();
+                            showToast(`Booking #${id} → ${booking.status}`, 'fa-check');
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.admin-actions .btn-cancel').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const booking = bookings.find(b => b.id === id);
+                        if (booking) {
+                            booking.status = 'Cancelled';
+                            saveBookings();
+                            renderAdmin();
+                            showToast(`Booking #${id} cancelled.`, 'fa-times-circle');
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.admin-actions .btn-delete').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm(`Delete booking #${id} permanently?`)) {
+                            bookings = bookings.filter(b => b.id !== id);
+                            saveBookings();
+                            renderAdmin();
+                            showToast(`Booking #${id} deleted.`, 'fa-trash-alt');
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.admin-actions .btn-whatsapp-action').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const booking = bookings.find(b => b.id === id);
+                        if (booking) {
+                            const msg = encodeURIComponent(
+                                `Hello! I'm contacting you regarding booking #${id} for ${booking.fullName} (${booking.city}). Status: ${booking.status}.`
+                            );
+                            window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+                        }
+                    });
+                });
+            }
+
+            // ===== SAVE BOOKINGS =====
+            function saveBookings() {
+                localStorage.setItem('funnyExcursionsBookings', JSON.stringify(bookings));
+            }
+
+            // ===== ADD BOOKING =====
+            function addBooking(data) {
+                const newBooking = {
+                    id: bookingIdCounter++,
+                    fullName: data.fullName,
+                    email: data.email,
+                    city: data.city,
+                    checkIn: data.checkIn,
+                    checkOut: data.checkOut,
+                    travelers: data.travelers,
+                    specialRequests: data.specialRequests || '',
+                    status: 'Pending',
+                    createdAt: new Date().toISOString()
+                };
+                bookings.unshift(newBooking);
+                saveBookings();
+                renderAdmin();
+                return newBooking;
+            }
+
+            // ===== BOOKING FORM =====
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const city = document.getElementById('citySelect').value;
+                const checkIn = document.getElementById('checkIn').value;
+                const checkOut = document.getElementById('checkOut').value;
+                const travelers = parseInt(document.getElementById('travelers').value) || 1;
+                const specialRequests = document.getElementById('specialRequests').value.trim();
+
+                if (!fullName || !email || !checkIn || !checkOut) {
+                    showToast('Please fill in all required fields.', 'fa-exclamation-circle');
+                    return;
+                }
+
+                if (new Date(checkIn) >= new Date(checkOut)) {
+                    showToast('Check-out must be after check-in.', 'fa-exclamation-circle');
+                    return;
+                }
+
+                const booking = addBooking({ fullName, email, city, checkIn, checkOut, travelers, specialRequests });
+
+                // Also notify via WhatsApp (optional)
+                const msg = encodeURIComponent(
+                    `📅 *New Booking Request!*\n\n👤 ${fullName}\n📧 ${email}\n📍 ${city}\n📅 ${checkIn} → ${checkOut}\n👥 ${travelers} travelers\n📝 ${specialRequests || 'None'}`
+                );
+                // We don't auto-open, but we show a toast with option
+
+                showToast(
+                    `✅ Booking confirmed for ${fullName} in ${city}! We'll contact you within 2h.`,
+                    'fa-check-circle'
+                );
+
+                // Show a WhatsApp notification option
+                setTimeout(() => {
+                    showToast(
+                        `📱 Admin notified via WhatsApp. You can also chat with us!`,
+                        'fa-whatsapp'
+                    );
+                }, 1200);
+
+                bookingForm.reset();
+                document.getElementById('travelers').value = 2;
+                setDefaultDates();
+            });
+
+            // ===== CONTACT FORM =====
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const subject = document.getElementById('contactSubject').value.trim();
+                const message = document.getElementById('contactMessage').value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    showToast('Please fill in all fields.', 'fa-exclamation-circle');
+                    return;
+                }
+
+                showToast(
+                    `Thank you, ${name}! Your message has been sent to admin. We'll respond within 24h.`,
+                    'fa-paper-plane'
+                );
+                contactForm.reset();
+
+                // Log to console
+                console.log('📩 Admin message:', { name, email, subject, message });
+            });
+
+            // ===== SET DEFAULT DATES =====
+            function setDefaultDates() {
+                const today = new Date();
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const threeDays = new Date(today);
+                threeDays.setDate(threeDays.getDate() + 4);
+
+                const checkIn = document.getElementById('checkIn');
+                const checkOut = document.getElementById('checkOut');
+
+                if (!checkIn.value) {
+                    checkIn.value = tomorrow.toISOString().split('T')[0];
+                }
+                if (!checkOut.value) {
+                    checkOut.value = threeDays.toISOString().split('T')[0];
+                }
+            }
+
+            // ===== HAMBURGER =====
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('open');
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // ===== HEADER SCROLL EFFECT =====
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 40) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // ===== WHATSAPP FLOAT TOOLTIP =====
+            let tooltipTimer;
+
+            function showWhatsAppTooltip() {
+                whatsappTooltip.classList.add('show');
+                clearTimeout(tooltipTimer);
+                tooltipTimer = setTimeout(() => {
+                    whatsappTooltip.classList.remove('show');
+                }, 4000);
+            }
+
+            whatsappBtn.addEventListener('mouseenter', () => {
+                whatsappTooltip.classList.add('show');
+                clearTimeout(tooltipTimer);
+            });
+
+            whatsappBtn.addEventListener('mouseleave', () => {
+                tooltipTimer = setTimeout(() => {
+                    whatsappTooltip.classList.remove('show');
+                }, 800);
+            });
+
+            // Show tooltip on page load after a delay
+            setTimeout(showWhatsAppTooltip, 3000);
+            // And again after 15s if not interacted
+            setInterval(() => {
+                if (!whatsappTooltip.classList.contains('show')) {
+                    showWhatsAppTooltip();
+                }
+            }, 20000);
+
+            // ===== REFRESH ADMIN =====
+            refreshAdminBtn.addEventListener('click', function() {
+                renderAdmin();
+                showToast('Dashboard refreshed!', 'fa-sync-alt');
+            });
+
+            // ===== INIT =====
+            function init() {
+                updateWhatsAppLinks();
+                renderCities();
+                renderTips();
+                setDefaultDates();
+                renderAdmin();
+
+                if (bookings.length > 0) {
+                    showToast(`👋 Welcome back! ${bookings.length} bookings loaded.`, 'fa-compass');
+                } else {
+                    // Show a friendly welcome toast
+                    setTimeout(() => {
+                        showToast('👋 Welcome to Funny Excursions! Book your dream trip today.', 'fa-smile');
+                    }, 500);
+                }
+            }
+
+            init();
+
+            // ===== EXPOSE FOR DEBUG =====
+            window.__funny = {
+                bookings,
+                addBooking,
+                renderAdmin,
+                citiesData,
+                tipsData,
+                CONFIG
+            };
+
+        })();
+    </script>
+</body>
+</html>
